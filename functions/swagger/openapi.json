@@ -1,0 +1,95 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "StudioX Edge API",
+    "version": "1.0.0",
+    "description": "API for StudioX AI Generation (Poyo API)"
+  },
+  "servers": [
+    {
+      "url": "https://mmwgfgfpvooswnkiuhfy.supabase.co/functions/v1",
+      "description": "Production Edge Functions"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/generate-poyo": {
+      "post": {
+        "summary": "Generate Content via Poyo API",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "example": "A cyberpunk cat"
+                  },
+                  "model": {
+                    "type": "string",
+                    "default": "nano-banana"
+                  },
+                  "size": {
+                    "type": "string",
+                    "example": "1024x1024"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "example": "2K"
+                  },
+                  "duration": {
+                    "type": "number",
+                    "example": 8
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "example": "16:9"
+                  }
+                },
+                "required": ["prompt"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful generation"
+          }
+        }
+      }
+    },
+    "/get-job-status": {
+      "get": {
+        "summary": "Get Job Status & Outputs",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job details"
+          }
+        }
+      }
+    }
+  }
+}
